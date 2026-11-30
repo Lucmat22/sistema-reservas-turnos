@@ -3,9 +3,6 @@
 const crypto = require('node:crypto');
 const { SERVICIOS, HORARIO, PASO_FRANJA_MIN } = require('./config');
 
-// Lógica de negocio pura: no lee archivos ni conoce HTTP.
-// Opera sobre un arreglo de reservas y recibe `ahora` como parámetro,
-// lo que permite probarla con fechas fijas en los tests.
 
 class ErrorReserva extends Error {
   constructor(status, codigo, mensaje) {
@@ -40,14 +37,10 @@ function esFechaValida(fecha) {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === fecha;
 }
 
-// Fecha (YYYY-MM-DD) + hora (HH:MM) como Date local, sin sorpresas de UTC.
 function fechaHoraLocal(fecha, hora) {
   return new Date(`${fecha}T${hora}:00`);
 }
 
-// Intervalo semiabierto [inicio, fin) en minutos desde medianoche.
-// Dos reservas consecutivas exactas (una termina justo cuando empieza la
-// otra) NO se solapan con esta definición.
 function intervaloDe(fechaReserva, hora, duracionMin) {
   const inicio = horaAMinutos(hora);
   return { inicio, fin: inicio + duracionMin };
@@ -96,9 +89,6 @@ function validarFechaYHora(fecha, hora, duracionMin, ahora = new Date()) {
   }
 }
 
-// Genera las franjas de inicio disponibles para un servicio en una fecha:
-// candidatas cada PASO_FRANJA_MIN minutos dentro del horario, filtrando
-// las que se solapan con reservas activas y las que ya pasaron (si es hoy).
 function generarDisponibilidad(reservas, fecha, servicio, ahora = new Date()) {
   if (!esFechaValida(fecha)) {
     throw new ErrorReserva(400, 'FECHA_INVALIDA', 'La fecha debe tener formato YYYY-MM-DD y ser una fecha real.');

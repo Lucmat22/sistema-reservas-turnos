@@ -6,7 +6,7 @@ const fechaInput = $('fecha');
 const franjasDiv = $('franjas');
 const mensaje = $('mensaje');
 
-fechaInput.value = new Date().toLocaleDateString('en-CA'); // YYYY-MM-DD local
+fechaInput.value = new Date().toLocaleDateString('en-CA');
 
 async function api(ruta, opciones) {
   const res = await fetch(ruta, opciones);
