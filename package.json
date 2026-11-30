@@ -1,0 +1,24 @@
+{
+  "author": "Lucas Matías Guanin Chusin / Lucmatek",
+  "description": "Sistema genérico de reservas y turnos para negocios de servicios: servicios configurables, disponibilidad por duración, validación anti-solape real y agenda diaria. Node.js puro, cero dependencias.",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "reservas",
+    "turnos",
+    "agenda",
+    "disponibilidad",
+    "intervalos",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "main": "src/server.js",
+  "name": "sistema-reservas-turnos",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/reservas.test.js"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
+}

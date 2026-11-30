@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Reservas y Turnos — Lucmatek</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Sistema de Reservas y Turnos</h1>
+    <p>Negocio de servicios — datos ficticios de demostración. Horario: lunes a sábado, 09:00–18:00.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Elige servicio y fecha</h2>
+      <label>Servicio
+        <select id="servicio"></select>
+      </label>
+      <label>Fecha
+        <input type="date" id="fecha">
+      </label>
+      <button id="btn-disponibilidad" type="button">Ver franjas libres</button>
+      <div id="franjas" class="franjas"></div>
+    </section>
+
+    <section>
+      <h2>2. Reserva tu turno</h2>
+      <form id="form-reserva">
+        <label>Tu nombre
+          <input type="text" id="cliente" required placeholder="Ej. Cliente Demo">
+        </label>
+        <label>Hora elegida
+          <input type="text" id="hora" required placeholder="HH:MM" readonly>
+        </label>
+        <button type="submit">Reservar</button>
+      </form>
+      <p id="mensaje" role="status"></p>
+    </section>
+
+    <section>
+      <h2>3. Agenda del día</h2>
+      <button id="btn-agenda" type="button">Actualizar agenda</button>
+      <ul id="agenda"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Lucas Matías Guanin Chusin — Lucmatek · Proyecto de portafolio (Node.js puro, sin dependencias)</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
